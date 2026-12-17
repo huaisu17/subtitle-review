@@ -1,0 +1,134 @@
+{
+  "name": "subtitle-review",
+  "version": "1.0.0",
+  "description": "Subtitle review viewer for .srt files: a visual issue timeline with reading-speed and line-length checks, plus one-click agent actions to fix typos, polish spoken lines, and build bilingual subtitles.",
+  "author": {
+    "name": "huaisu"
+  },
+  "license": "MIT",
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Subtitle Review",
+      "displayNameZh": "字幕审校台",
+      "descriptionZh": "打开 .srt 字幕就能看到逐条时间轴与体检结果（行宽、语速、时长、重叠、序号、空行），并可一键交给智能体纠错、润色口播或生成双语字幕；不需要任何外部 API Key。",
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/assets/cover.png",
+      "permissions": [
+        "artifact:read",
+        "artifact:handoff"
+      ],
+      "functions": {
+        "entry": "pro.mira/functions.js",
+        "timeoutSec": 10
+      },
+      "contributes": {
+        "viewers": [
+          {
+            "id": "timeline",
+            "title": "Subtitle Timeline",
+            "titleZh": "字幕时间轴审校",
+            "files": {
+              "patterns": [
+                "*.srt"
+              ]
+            },
+            "mode": "view",
+            "ui": "pro.mira/ui/viewer.html",
+            "surfaces": [
+              "desktop",
+              "web",
+              "phone"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "lint-srt",
+            "title": "Check Subtitles",
+            "titleZh": "字幕体检",
+            "files": {
+              "patterns": [
+                "*.srt"
+              ]
+            },
+            "run": {
+              "fn": "lintSrt"
+            }
+          },
+          {
+            "id": "fix-typos",
+            "title": "Fix Typos with Agent",
+            "titleZh": "让智能体纠错别字",
+            "files": {
+              "patterns": [
+                "*.srt"
+              ]
+            },
+            "writes": true,
+            "confirmZh": "将把字幕交给智能体修正错别字、病句和错误标点，并写回这个 .srt 文件（序号与时间码保持不变）。确认继续？",
+            "run": {
+              "agent": {
+                "prompt": "请审校字幕文件 {name}（路径：{file}）。只修正错别字、同音字、错误成语、病句和明显用错的标点；保持每条的序号、时间码、条数与先后顺序完全不变，不合并也不拆分条目，不改变说话人的语气和信息量。改完直接写回该文件。若「选中内容」非空，只修改选中条目对应的文本，其余条目原样保留。选中内容：{selection}",
+                "to": "source"
+              }
+            }
+          },
+          {
+            "id": "polish-dialogue",
+            "title": "Polish Spoken Lines",
+            "titleZh": "让智能体润色口播",
+            "files": {
+              "patterns": [
+                "*.srt"
+              ]
+            },
+            "writes": true,
+            "confirmZh": "将把字幕交给智能体润色成自然、好念的口播稿，并写回这个 .srt 文件（序号与时间码保持不变）。确认继续？",
+            "run": {
+              "agent": {
+                "prompt": "请把字幕文件 {name}（路径：{file}）润色成自然、好念的口播稿：去掉书面腔、重复词和堆叠的口头禅，让每句更短更顺；保留原意、专有名词、数字和事实，不增删信息。保持每条序号、时间码、条数与顺序完全不变，不合并也不拆分条目，改完每条仍不超过两行。直接写回该文件。若「选中内容」非空，只润色选中的条目，其余条目原样保留。选中内容：{selection}",
+                "to": "source"
+              }
+            }
+          },
+          {
+            "id": "make-bilingual",
+            "title": "Make Bilingual Subtitles",
+            "titleZh": "让智能体做双语字幕",
+            "files": {
+              "patterns": [
+                "*.srt"
+              ]
+            },
+            "writes": true,
+            "confirmZh": "将把字幕交给智能体逐条翻译并改写成双语字幕（第一行原文、第二行译文），写回这个 .srt 文件（序号与时间码保持不变）。确认继续？",
+            "run": {
+              "agent": {
+                "prompt": "请为字幕文件 {name}（路径：{file}）制作双语字幕：逐条把文本翻译成另一种语言（中文原文译为英文，英文或其他语言原文译为中文），每条改成两行——第一行原文、第二行译文，用换行分隔。术语前后一致，译文简洁到能在原时长内读完。保持序号、时间码、条数与顺序完全不变，不合并也不拆分条目，直接写回该文件。若「选中内容」非空，只处理选中的条目，其余条目原样保留。选中内容：{selection}",
+                "to": "source"
+              }
+            }
+          }
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/shot-1.png",
+          "caption": "Open any .srt file to see every cue on a visual timeline with reading-speed and issue summaries",
+          "captionZh": "打开 .srt 字幕即可看到时间轴分布、平均与最高语速，以及逐条体检结果"
+        },
+        {
+          "src": "pro.mira/assets/shot-2.png",
+          "caption": "Filter by issue group, jump between problems, and hand a single selected cue to your agent",
+          "captionZh": "按问题类型筛选、在问题条目间跳转，并只把选中的一条交给智能体纠错或润色"
+        },
+        {
+          "src": "pro.mira/assets/shot-3.png",
+          "caption": "Works in light and dark themes on desktop, web, and phone surfaces",
+          "captionZh": "跟随 Mira 的浅色与深色主题，适配桌面、网页与手机端"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+1
+00:00:00,500 --> 00:00:03,200
+Welcome back to the build log.
+欢迎回到我们的开发日志。
+
+2
+00:00:03,300 --> 00:00:06,800
+Today: subtitles that read well.
+今天聊聊怎么让字幕更好读。
+
+3
+00:00:06,900 --> 00:00:10,400
+Short lines and a natural pace.
+短行、自然语速、不写错别字。
+
+4
+00:00:10,500 --> 00:00:14,000
+We check every cue on export.
+导出前我们会逐条检查。
+
+5
+00:00:14,100 --> 00:00:17,200
+That is all for this week.
+以上就是本周的全部内容。
+
+6
+00:00:17,300 --> 00:00:20,100
+See you in the next log.
+我们下期日志见。
