@@ -1,6 +1,6 @@
 {
   "name": "subtitle-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Subtitle review viewer for .srt files: a visual issue timeline with reading-speed and line-length checks, plus one-click agent actions to fix typos, polish spoken lines, and build bilingual subtitles.",
   "author": {
     "name": "huaisu"
